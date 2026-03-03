@@ -495,8 +495,8 @@
                 "coverage_doctors": 10,
                 "coverage_chemists": 60,
                 "status": "p",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 22.3623,
+		"lng": 90.3392
             },
             {
                 "mpo": "Md.Solayman",
@@ -508,21 +508,21 @@
                 "coverage_doctors": 10,
                 "coverage_chemists": 70,
                 "status": "P",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 21.9885,
+		"lng": 90.2181
             },
             {
                 "mpo": "Md Tanvir ",
                 "territory_name": "Mohipur",
-                "territory_code": "BSL-01-006-0035",
+		"territory_code":BSL-01-006-0035",
                 "Existing_IT_Territory_code": 1987,
                 "Base_Type": "TB",
                 "Name_of_Markets": "Mohipur, Alipur, Tulatoli, Lakki",
                 "coverage_doctors": 5,
                 "coverage_chemists": 40,
                 "status": "P",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 21.8607,
+		"lng": 90.1298
             },
             {
                 "mpo": "Al Mamun Khan",
@@ -534,8 +534,8 @@
                 "coverage_doctors": 10,
                 "coverage_chemists": 60,
                 "status": "P",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 22.4148,
+		"lng": 90.5616
             },
             {
                 "mpo": "Eklas Hossain",
@@ -547,8 +547,8 @@
                 "coverage_doctors": 12,
                 "coverage_chemists": 70,
                 "status": "P",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 22.5349,
+		"lng": 90.5194
             },
             {
                 "mpo": "Moniruzzaman Munna",
@@ -560,8 +560,8 @@
                 "coverage_doctors": 15,
                 "coverage_chemists": 40,
                 "status": "P",
-		"lat": 22.35,
-		"lng": 90.33
+		"lat": 22.1305,
+		"lng": 90.2307
             }
         ]
     }
