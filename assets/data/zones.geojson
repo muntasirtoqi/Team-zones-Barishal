@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZONE-1",
+        "area_id": "BA-1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[90.30,22.90],[...]]]
+      }
+    }
+  ]
+}
