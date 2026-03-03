@@ -6,12 +6,26 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap'
 }).addTo(map);
 
-// Load zone data FIRST
+// Load total Barishal zone first
+fetch("assets/data/barishal_boundary.geojson")
+.then(res => res.json())
+.then(barishalTotal => {
+    L.geoJSON(barishalTotal, {
+        style: {
+            color: "green",
+            fillColor: "green",
+            weight: 2,
+            fillOpacity: 0.2
+        }
+    }).addTo(map);
+});
+
+// Load zone data
 fetch("assets/data/barishalA.json")
 .then(res => res.json())
 .then(zoneData => {
 
-    // Then load boundary
+    // Load Barishal boundary
     fetch("assets/data/barishal_boundary.geojson")
     .then(res => res.json())
     .then(boundaryData => {
@@ -81,7 +95,8 @@ fetch("assets/data/barishalA.json")
             {
                 unit_name: "Patuakhali Sadar",
                 coordinates: [
-                    [22.3506,90.2689],[22.3742,90.3195],[22.4301,90.5191],
+                    [22.3506,90.2689],[22.3742,90.3195],[22.5121,90.4597],
+		    [22.5378,90.5219],[22.4962,90.5481],[22.4301,90.5191],
                     [22.4256,90.5677],[22.3922,90.5976],[22.2886,90.4122],
                     [22.2199,90.2743],[21.9583,90.2558],[21.9008,90.2368],
                     [21.8280,90.1911],[21.8497,90.0970],[21.9229,90.1192],
@@ -91,8 +106,10 @@ fetch("assets/data/barishalA.json")
             }
         ];
 
-        const colors = ["#e41a1c","#377eb8","#4daf4a","#984ea3","#ff7f00","#ffff33"];
+        // Shades of green for units
+        const unitColors = ["#4daf4a","#66c266","#99e699","#33a02c","#78c679","#b2fba0"];
 
+        // Red icon for markers
         const redIcon = L.icon({
             iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
             shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
@@ -107,8 +124,8 @@ fetch("assets/data/barishalA.json")
         unitPolygons.forEach((unit, index) => {
 
             const polygon = L.polygon(unit.coordinates, {
-                color: colors[index],
-                fillColor: colors[index],
+                color: unitColors[index],
+                fillColor: unitColors[index],
                 weight: 1,
                 fillOpacity: 0.6
             }).addTo(map);
@@ -119,7 +136,6 @@ fetch("assets/data/barishalA.json")
             const territoryMarkers = [];
 
             function updateVisibility() {
-
                 if (map.getZoom() >= zoneMarkerZoomLevel) {
                     if (!map.hasLayer(zoneMarker)) zoneMarker.addTo(map);
                 } else {
@@ -139,7 +155,6 @@ fetch("assets/data/barishalA.json")
             map.on('zoomend', updateVisibility);
 
             polygon.on('click', function () {
-
                 const areaInfo = zoneData.find(a => a.unit_name === unit.unit_name);
                 if (!areaInfo) return;
 
@@ -160,7 +175,6 @@ fetch("assets/data/barishalA.json")
                 territoryMarkers.length = 0;
 
                 areaInfo.territories.forEach(t => {
-
                     if (t.lat == null || t.lng == null) return;
 
                     const tMarker = L.marker([t.lat, t.lng], { icon: redIcon });
